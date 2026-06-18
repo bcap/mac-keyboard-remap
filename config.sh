@@ -28,5 +28,7 @@ KEY_REMAPS=(
 
 # ---- LaunchAgent identity ----
 # Those are needed to persist remaps across reboots by using a Launch Agent
+# First run uninstall.sh before editing this, or else you may end up with 
+# 2 (or more) login agents doing remapping
 LABEL="com.github.bcap.mac-keyboard-remap"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"

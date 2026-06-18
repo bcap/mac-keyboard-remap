@@ -1,17 +1,17 @@
-# Mac keyboard remap
+# Mac Keyboard Remap
 
-Persistent, per-device key remapping on macOS via `hidutil`, scoped to whichever
-keyboard(s) you choose. Survives reboots through a per-user LaunchAgent.
+Persistent, per-device key remapping on macOS, scoped to whichever keyboard(s) you choose. Survives reboots through a per-user LaunchAgent.
 
-Default config makes the **built-in** Apple ISO keyboard behave like ANSI under
-the US-International layout: the `§` key (left of `1`) types `` ` ``/`~`, and the
-original grave key is disabled. Edit `config.sh` to target any keyboard and any
-set of remaps.
+I originally wrote this to deal with the annoying fact that the `§` key in the ISO keyboard is in place of `~`.
+
+The default config changes `§` for `~` and disables the original `~` key, but you can edit `config.sh` to target any keyboard and any set of remaps of your liking.
+
+This tool uses only `hidutil` under the hood, which is native on MacOS. So there is no need to install extra tooling for running this.
 
 ## Files
 
-- `config.sh` — **edit this.** Target devices (`KEYBOARDS`), the remap table
-  (`KEY_REMAPS`), and the LaunchAgent identity (`LABEL`/`PLIST`).
+- `config.sh` — **edit this.** Target devices (`KEYBOARDS`) and the remap table
+  (`KEY_REMAPS`) are defined here
 - `keys.sh` — HID key codes as `KEY_<name>` (sourced by `config.sh`).
 - `install-remap.sh` — apply live + install/load the LaunchAgent (`RunAtLoad`).
 - `uninstall-remap.sh` — unload agent, remove plist, reset the matched keyboards.
@@ -53,9 +53,13 @@ In `config.sh`, edit `KEY_REMAPS` — one `"SRC DST"` pair per entry (codes from
 - **Swap** two keys: add both directions.
 - **Disable** a key: set DST to `$KEY_NONE`.
 
+Check keycodes in `keys.sh`
+
+### Keycodes Spec
+
 Key codes use the form `0x7_00000000 | usage` (page `0x07` = Keyboard/Keypad).
-Find a key's usage via the USB HID Usage Tables (page 0x07) or
-Karabiner-Elements EventViewer (`brew install karabiner-elements`).
+
+The constants are part of the USB specification, which can check at https://www.usb.org/sites/default/files/documents/hut1_12v2.pdf, page 53
 
 ## Debugging
 
